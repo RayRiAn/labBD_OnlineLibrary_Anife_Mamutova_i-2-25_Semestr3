@@ -40,4 +40,69 @@ module.exports = (db) => {
     onDelete: "CASCADE"
   });
 
+    // Связь заказа с читателем
+  db.order.belongsTo(db.reader, {
+    foreignKey: "id_читателя",
+    onDelete: "RESTRICT"
+  });
+
+  db.reader.hasMany(db.order, {
+    foreignKey: "id_читателя",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь заказа с сотрудником
+  db.order.belongsTo(db.employee, {
+    foreignKey: "id_сотрудника",
+    onDelete: "SET NULL"
+  });
+
+  db.employee.hasMany(db.order, {
+    foreignKey: "id_сотрудника",
+    onDelete: "SET NULL"
+  });
+
+  // Связь заказа со статусом
+  db.order.belongsTo(db.orderStatus, {
+    foreignKey: "id_статуса",
+    onDelete: "RESTRICT"
+  });
+
+  db.orderStatus.hasMany(db.order, {
+    foreignKey: "id_статуса",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь состава заказа с заказом
+  db.orderItem.belongsTo(db.order, {
+    foreignKey: "id_заказа",
+    onDelete: "CASCADE"
+  });
+
+  db.order.hasMany(db.orderItem, {
+    foreignKey: "id_заказа",
+    onDelete: "CASCADE"
+  });
+
+  // Связь состава заказа со списком цен
+  db.orderItem.belongsTo(db.priceList, {
+    foreignKey: "id_цены",
+    onDelete: "RESTRICT"
+  });
+
+  db.priceList.hasMany(db.orderItem, {
+    foreignKey: "id_цены",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь оплаты с заказом
+  db.payment.belongsTo(db.order, {
+    foreignKey: "id_заказа",
+    onDelete: "RESTRICT"
+  });
+
+  db.order.hasMany(db.payment, {
+    foreignKey: "id_заказа",
+    onDelete: "RESTRICT"
+  });
 };
