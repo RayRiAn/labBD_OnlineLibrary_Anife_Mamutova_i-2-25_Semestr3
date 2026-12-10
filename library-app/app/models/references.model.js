@@ -18,4 +18,26 @@ module.exports = (db) => {
     onDelete: "RESTRICT"
   });
 
+    // Связь авторов с промежуточной таблицей
+  db.bookAuthor.belongsTo(db.author, {
+    foreignKey: "id_автора",
+    onDelete: "CASCADE"
+  });
+
+  db.author.hasMany(db.bookAuthor, {
+    foreignKey: "id_автора",
+    onDelete: "CASCADE"
+  });
+
+  // Связь книг с промежуточной таблицей
+  db.bookAuthor.belongsTo(db.book, {
+    foreignKey: "id_книги",
+    onDelete: "CASCADE"
+  });
+
+  db.book.hasMany(db.bookAuthor, {
+    foreignKey: "id_книги",
+    onDelete: "CASCADE"
+  });
+
 };

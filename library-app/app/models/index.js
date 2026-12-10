@@ -23,6 +23,8 @@ db.sequelize = sequelize;
 db.bookGroup = require("./book-group.model.js")(sequelize, Sequelize);
 db.book = require("./book.model.js")(sequelize, Sequelize);
 db.priceList = require("./price-list.model.js")(sequelize, Sequelize);
+db.author = require("./author.model.js")(sequelize, Sequelize);
+db.bookAuthor = require("./book-author.model.js")(sequelize, Sequelize);
 
 require("./references.model.js")(db);
 
