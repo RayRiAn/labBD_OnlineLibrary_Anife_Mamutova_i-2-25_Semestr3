@@ -21,11 +21,5 @@ module.exports = (sequelize, Sequelize) => {
     timestamps: false
   });
 
-  BookGroup.belongsTo(BookGroup, {
-    foreignKey: "id_родителя",
-    as: "parent",
-    onDelete: "SET NULL"
-  });
-
   return BookGroup;
 };

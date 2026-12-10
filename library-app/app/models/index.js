@@ -21,5 +21,8 @@ db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 
 db.bookGroup = require("./book-group.model.js")(sequelize, Sequelize);
+db.book = require("./book.model.js")(sequelize, Sequelize);
+
+require("./references.model.js")(db);
 
 module.exports = db;
