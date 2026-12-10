@@ -105,4 +105,71 @@ module.exports = (db) => {
     foreignKey: "id_заказа",
     onDelete: "RESTRICT"
   });
+
+    // Связь экземпляра фонда с книгой
+  db.bookCopy.belongsTo(db.book, {
+    foreignKey: "id_книги",
+    onDelete: "RESTRICT"
+  });
+
+  db.book.hasMany(db.bookCopy, {
+    foreignKey: "id_книги",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь экземпляра фонда с филиалом
+  db.bookCopy.belongsTo(db.branch, {
+    foreignKey: "id_филиала",
+    onDelete: "RESTRICT"
+  });
+
+  db.branch.hasMany(db.bookCopy, {
+    foreignKey: "id_филиала",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь характеристики с книгой
+  db.bookCharacteristic.belongsTo(db.book, {
+    foreignKey: "id_книги",
+    onDelete: "CASCADE"
+  });
+
+  db.book.hasMany(db.bookCharacteristic, {
+    foreignKey: "id_книги",
+    onDelete: "CASCADE"
+  });
+
+  // Связь выдачи с позицией заказа
+  db.bookIssue.belongsTo(db.orderItem, {
+    foreignKey: "id_позиции",
+    onDelete: "RESTRICT"
+  });
+
+  db.orderItem.hasMany(db.bookIssue, {
+    foreignKey: "id_позиции",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь выдачи с экземпляром фонда
+  db.bookIssue.belongsTo(db.bookCopy, {
+    foreignKey: "id_экземпляра",
+    onDelete: "RESTRICT"
+  });
+
+  db.bookCopy.hasMany(db.bookIssue, {
+    foreignKey: "id_экземпляра",
+    onDelete: "RESTRICT"
+  });
+
+  // Связь выдачи с сотрудником
+  db.bookIssue.belongsTo(db.employee, {
+    foreignKey: "id_сотрудника",
+    onDelete: "RESTRICT"
+  });
+
+  db.employee.hasMany(db.bookIssue, {
+    foreignKey: "id_сотрудника",
+    onDelete: "RESTRICT"
+  });
+  
 };

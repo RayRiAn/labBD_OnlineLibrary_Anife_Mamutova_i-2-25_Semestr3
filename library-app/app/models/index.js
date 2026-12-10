@@ -31,6 +31,10 @@ db.orderStatus = require("./order-status.model.js")(sequelize, Sequelize);
 db.order = require("./order.model.js")(sequelize, Sequelize);
 db.orderItem = require("./order-item.model.js")(sequelize, Sequelize);
 db.payment = require("./payment.model.js")(sequelize, Sequelize);
+db.branch = require("./branch.model.js")(sequelize, Sequelize);
+db.bookCopy = require("./book-copy.model.js")(sequelize, Sequelize);
+db.bookCharacteristic = require("./book-characteristic.model.js")(sequelize, Sequelize);
+db.bookIssue = require("./book-issue.model.js")(sequelize, Sequelize);
 
 require("./references.model.js")(db);
 
