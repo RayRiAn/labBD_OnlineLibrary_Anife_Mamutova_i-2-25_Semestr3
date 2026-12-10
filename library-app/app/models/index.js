@@ -25,6 +25,9 @@ db.book = require("./book.model.js")(sequelize, Sequelize);
 db.priceList = require("./price-list.model.js")(sequelize, Sequelize);
 db.author = require("./author.model.js")(sequelize, Sequelize);
 db.bookAuthor = require("./book-author.model.js")(sequelize, Sequelize);
+db.reader = require("./reader.model.js")(sequelize, Sequelize);
+db.employee = require("./employee.model.js")(sequelize, Sequelize);
+db.orderStatus = require("./order-status.model.js")(sequelize, Sequelize);
 
 require("./references.model.js")(db);
 
