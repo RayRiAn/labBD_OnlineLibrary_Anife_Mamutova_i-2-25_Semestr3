@@ -18,6 +18,17 @@ module.exports = (db) => {
     onDelete: "RESTRICT"
   });
 
+  // Each price belongs to a book.
+  db.priceList.belongsTo(db.book, {
+    foreignKey: "id_книги",
+    onDelete: "RESTRICT"
+  });
+
+  db.book.hasMany(db.priceList, {
+    foreignKey: "id_книги",
+    onDelete: "RESTRICT"
+  });
+
     // Связь авторов с промежуточной таблицей
   db.bookAuthor.belongsTo(db.author, {
     foreignKey: "id_автора",

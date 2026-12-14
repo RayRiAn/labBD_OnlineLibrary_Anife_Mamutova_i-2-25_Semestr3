@@ -1,0 +1,2601 @@
+{
+  "info": {
+    "name": "Online Library — ЛР №11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Запускайте папки по порядку. Очистка удаляет только записи из папки создания. Чтобы сохранить данные для ЛР №12, пропустите папку очистки."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:6868"
+    }
+  ],
+  "item": [
+    {
+      "name": "Иерархия групп (с проверкой существующих записей)",
+      "item": [
+        {
+          "name": "Художественная литература",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Художественная литература\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_1\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_1\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Научная литература",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Научная литература\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_2\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_2\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Информатика",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Информатика\",\n  \"id_родителя\": {{group_2}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_3\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_3\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Математика",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Математика\",\n  \"id_родителя\": {{group_2}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_4\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_4\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Физика",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Физика\",\n  \"id_родителя\": {{group_2}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_5\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_5\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Учебная литература",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Учебная литература\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_6\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_6\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Учебники",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Учебники\",\n  \"id_родителя\": {{group_6}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_7\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_7\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Учебные пособия",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"Учебные пособия\",\n  \"id_родителя\": {{group_6}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const target = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+                  "pm.sendRequest(pm.variables.get(\"baseUrl\") + \"/api/bookgroups\", (err, response) => {",
+                  "  if (err || response.code !== 200) { pm.execution.skipRequest(); return; }",
+                  "  const group = response.json().find(row => row.название === target.название && (row.id_родителя ?? null) === (target.id_родителя ?? null));",
+                  "  if (group) { pm.collectionVariables.set(\"group_8\", group.id_группы); pm.execution.skipRequest(); }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"group_8\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Список групп",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookgroups"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Фильтр по названию",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookgroups?%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5=%D0%9D%D0%B0%D1%83%D1%87%D0%BD%D0%B0%D1%8F"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Найдена научная литература\", () => pm.expect(pm.response.json().some(group => group[\"название\"] === \"Научная литература\")).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Создание связанных записей",
+      "item": [
+        {
+          "name": "Создать book_group",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_book_group\", pm.response.json()[\"id_группы\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать book",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/books",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_группы\": {{lab11_book_group}},\n  \"название\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_book\", pm.response.json()[\"id_книги\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать price_list",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/pricelists",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_книги\": {{lab11_book}},\n  \"стоимость\": 100,\n  \"тип_тарифа\": \"ЛР11 {{$timestamp}}\",\n  \"дата_начала\": \"2026-12-14\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_price_list\", pm.response.json()[\"id_цены\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать author",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/authors",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ФИО\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_author\", pm.response.json()[\"id_автора\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать book_author",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookauthors",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_автора\": {{lab11_author}},\n  \"id_книги\": {{lab11_book}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать reader",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/readers",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"фамилия\": \"ЛР11 {{$timestamp}}\",\n  \"имя\": \"ЛР11 {{$timestamp}}\",\n  \"email\": \"lab11-{{$timestamp}}@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_reader\", pm.response.json()[\"id_читателя\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать employee",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/employees",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ФИО\": \"ЛР11 {{$timestamp}}\",\n  \"должность\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_employee\", pm.response.json()[\"id_сотрудника\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать order_status",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orderstatuses",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_order_status\", pm.response.json()[\"id_статуса\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_читателя\": {{lab11_reader}},\n  \"id_статуса\": {{lab11_order_status}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_order\", pm.response.json()[\"id_заказа\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать order_item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orderitems",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_заказа\": {{lab11_order}},\n  \"id_цены\": {{lab11_price_list}},\n  \"цена_на_момент_заказа\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_order_item\", pm.response.json()[\"id_позиции\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_заказа\": {{lab11_order}},\n  \"сумма\": 100,\n  \"способ_оплаты\": \"ЛР11 {{$timestamp}}\",\n  \"статус\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_payment\", pm.response.json()[\"id_оплаты\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать branch",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/branches",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"название\": \"ЛР11 {{$timestamp}}\",\n  \"адрес\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_branch\", pm.response.json()[\"id_филиала\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать book_copy",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookcopies",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_книги\": {{lab11_book}},\n  \"id_филиала\": {{lab11_branch}},\n  \"инвентарный_номер\": \"ЛР11 {{$timestamp}}\",\n  \"статус_доступности\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_book_copy\", pm.response.json()[\"id_экземпляра\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать book_characteristic",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookcharacteristics",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_книги\": {{lab11_book}},\n  \"название_параметра\": \"ЛР11 {{$timestamp}}\",\n  \"значение\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_book_characteristic\", pm.response.json()[\"id_характеристики\"]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать book_issue",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookissues",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_позиции\": {{lab11_order_item}},\n  \"id_сотрудника\": {{lab11_employee}},\n  \"срок_возврата\": \"2026-12-30T12:00:00Z\",\n  \"тип_доступа\": \"ЛР11 {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"lab11_book_issue\", pm.response.json()[\"id_выдачи\"]);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Проверка API",
+      "item": [
+        {
+          "name": "Некорректный ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookgroups/abc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Пустой запрос",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/bookgroups",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "book_group",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookgroups"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookgroups/{{lab11_book_group}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/bookgroups/{{lab11_book_group}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"название\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "book",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/books"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/books/{{lab11_book}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/books/{{lab11_book}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"название\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "price_list",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/pricelists"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/pricelists/{{lab11_price_list}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/pricelists/{{lab11_price_list}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"тип_тарифа\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "author",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/authors"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/authors/{{lab11_author}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/authors/{{lab11_author}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ФИО\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "book_author",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookauthors"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookauthors/{{lab11_author}}/{{lab11_book}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reader",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/readers"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/readers/{{lab11_reader}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/readers/{{lab11_reader}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"фамилия\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "employee",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/employees"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/employees/{{lab11_employee}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/employees/{{lab11_employee}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ФИО\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "order_status",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/orderstatuses"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/orderstatuses/{{lab11_order_status}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/orderstatuses/{{lab11_order_status}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"название\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "order",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/orders"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/orders/{{lab11_order}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "order_item",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/orderitems"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/orderitems/{{lab11_order_item}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/orderitems/{{lab11_order_item}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"цена_на_момент_заказа\": 101\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "payment",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/payments"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/payments/{{lab11_payment}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/payments/{{lab11_payment}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"способ_оплаты\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "branch",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/branches"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/branches/{{lab11_branch}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/branches/{{lab11_branch}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"название\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "book_copy",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookcopies"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookcopies/{{lab11_book_copy}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/bookcopies/{{lab11_book_copy}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"инвентарный_номер\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "book_characteristic",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookcharacteristics"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookcharacteristics/{{lab11_book_characteristic}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/bookcharacteristics/{{lab11_book_characteristic}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"название_параметра\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "book_issue",
+          "item": [
+            {
+              "name": "Список",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookissues"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Чтение",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/bookissues/{{lab11_book_issue}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Обновление",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/bookissues/{{lab11_book_issue}}",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"тип_доступа\": \"ЛР11 проверка {{$timestamp}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Удаление проверочных записей (вручную)",
+      "item": [
+        {
+          "name": "Удалить book_issue",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bookissues/{{lab11_book_issue}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления book_issue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookissues/{{lab11_book_issue}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить book_characteristic",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bookcharacteristics/{{lab11_book_characteristic}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления book_characteristic",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookcharacteristics/{{lab11_book_characteristic}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить book_copy",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bookcopies/{{lab11_book_copy}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления book_copy",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookcopies/{{lab11_book_copy}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить branch",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/branches/{{lab11_branch}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления branch",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/branches/{{lab11_branch}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить payment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/payments/{{lab11_payment}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления payment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/{{lab11_payment}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить order_item",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/orderitems/{{lab11_order_item}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления order_item",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orderitems/{{lab11_order_item}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить order",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/orders/{{lab11_order}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления order",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/{{lab11_order}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить order_status",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/orderstatuses/{{lab11_order_status}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления order_status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orderstatuses/{{lab11_order_status}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить employee",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/employees/{{lab11_employee}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления employee",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/{{lab11_employee}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить reader",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/readers/{{lab11_reader}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления reader",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/readers/{{lab11_reader}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить book_author",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bookauthors/{{lab11_author}}/{{lab11_book}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления book_author",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookauthors/{{lab11_author}}/{{lab11_book}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить author",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/authors/{{lab11_author}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления author",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/authors/{{lab11_author}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить price_list",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/pricelists/{{lab11_price_list}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления price_list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pricelists/{{lab11_price_list}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить book",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/books/{{lab11_book}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления book",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books/{{lab11_book}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить book_group",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/bookgroups/{{lab11_book_group}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "После удаления book_group",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bookgroups/{{lab11_book_group}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Запускайте только для отдельного временного набора, ID которого были получены в папке создания в этом прогоне. Для сохранения набора пропустите папку удаления."
+    }
+  ]
+}
